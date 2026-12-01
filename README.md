@@ -84,4 +84,4 @@ DeleteObject, ListObjectsV2 (prefix, max-keys, continuation-token).
   (gc is stop-the-world mark & sweep), no replication, no crash-recovery journal beyond atomic renames.
 * Linux/macOS only (POSIX `flock`, `fsync`). The ETag is a truncated SHA-256, not MD5.
 * The chunk parameters of a store must not change once data is written.
-* Not run on macOS or in GitHub Actions yet when this was written; tested locally on Ubuntu 24.04 with g++ 13.
+* Tested on Ubuntu 24.04 (g++ 13, locally) and in GitHub Actions (ubuntu-latest, all 27 C++ + 10 Python tests and both scripts green); not run on macOS.
