@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build g++ libgtest-dev
+      - name: Build
+        run: GENERATOR=Ninja bash scripts/build.sh
+      - name: C++ unit tests (Google Test)
+        run: cd build && ctest --output-on-failure
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Python API tests (pytest, boto3 against the gateway)
+        run: |
+          pip install -r python/requirements.txt
+          cd python && DEDUPSTORE_BIN=../build/dedupstore python -m pytest -q
+      - name: CLI demo and S3 smoke test
+        run: bash scripts/demo.sh && bash scripts/smoke_s3.sh
